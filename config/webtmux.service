@@ -1,0 +1,18 @@
+[Unit]
+Description=webtmux - browser access to tmux
+After=network.target
+
+[Service]
+Type=simple
+# CRITICAL: process (not control-group) so stopping/restarting this service
+# does NOT kill the tmux server and all its sessions living in the cgroup.
+KillMode=process
+EnvironmentFile=/etc/webtmux.env
+WorkingDirectory=/home/YOURUSER
+ExecStart=/usr/local/bin/webtmux tmux new-session -A -s main
+Restart=always
+RestartSec=2
+User=YOURUSER
+
+[Install]
+WantedBy=multi-user.target

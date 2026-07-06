@@ -1,0 +1,7 @@
+# /etc/caddy/Caddyfile
+# Caddy terminates TLS (auto Let's Encrypt) and reverse-proxies to webtmux
+# on localhost. WebSocket upgrades are handled transparently.
+
+tmux.example.com {
+	reverse_proxy 127.0.0.1:8080
+}
